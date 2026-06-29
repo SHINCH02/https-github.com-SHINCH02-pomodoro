@@ -5,49 +5,79 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>포모도로 타이머</title>
   <style>
+    * { box-sizing: border-box; }
+
     body {
       display: flex;
       justify-content: center;
       align-items: center;
-      height: 100vh;
+      min-height: 100vh;
       margin: 0;
-      background-color: #f5f0eb;
-      font-family: sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      font-family: 'Segoe UI', sans-serif;
     }
+
+    .card {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 24px;
+      padding: 3rem 4rem;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    }
+
     h1 {
-      font-size: 3rem;
-      color: #c0392b;
+      font-size: 2rem;
+      color: #e2b96f;
+      letter-spacing: 0.1em;
+      margin: 0 0 0.5rem;
     }
+
+    #modeLabel {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 1rem;
+      letter-spacing: 0.05em;
+    }
+
     #timer {
-      font-size: 6rem;
-      font-weight: bold;
-      color: #2c3e50;
-      margin-top: 1rem;
+      font-size: 7rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.05em;
+      line-height: 1;
+      margin: 1rem 0 2rem;
+      text-shadow: 0 0 30px rgba(192, 57, 43, 0.6);
     }
+
+    .buttons { display: flex; gap: 1rem; justify-content: center; }
+
     .btn {
-      margin-top: 2rem;
-      margin: 0.5rem;
-      padding: 0.8rem 2rem;
-      font-size: 1.3rem;
+      padding: 0.75rem 1.8rem;
+      font-size: 1rem;
+      font-weight: 600;
       color: white;
       border: none;
-      border-radius: 8px;
+      border-radius: 50px;
       cursor: pointer;
+      transition: transform 0.1s, opacity 0.2s;
+      letter-spacing: 0.05em;
     }
-    #startBtn  { background-color: #c0392b; }
-    #startBtn:hover  { background-color: #a93226; }
-    #pauseBtn  { background-color: #e67e22; }
-    #pauseBtn:hover  { background-color: #ca6f1e; }
-    #resetBtn  { background-color: #7f8c8d; }
-    #resetBtn:hover  { background-color: #626567; }
+    .btn:hover { opacity: 0.85; transform: translateY(-2px); }
+    .btn:active { transform: translateY(0); }
+
+    #startBtn { background: linear-gradient(135deg, #c0392b, #e74c3c); }
+    #pauseBtn { background: linear-gradient(135deg, #d35400, #e67e22); }
+    #resetBtn { background: linear-gradient(135deg, #2c3e50, #546e7a); }
   </style>
 </head>
 <body>
-  <div style="text-align: center;">
+  <div class="card">
     <h1>포모도로 타이머</h1>
     <div id="modeLabel">🍅 집중 시간</div>
     <div id="timer">25:00</div>
-    <div style="margin-top: 2rem;">
+    <div class="buttons">
       <button class="btn" id="startBtn">시작</button>
       <button class="btn" id="pauseBtn">일시정지</button>
       <button class="btn" id="resetBtn">리셋</button>
