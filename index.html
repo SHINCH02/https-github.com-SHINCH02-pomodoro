@@ -45,6 +45,7 @@
 <body>
   <div style="text-align: center;">
     <h1>포모도로 타이머</h1>
+    <div id="modeLabel">🍅 집중 시간</div>
     <div id="timer">25:00</div>
     <div style="margin-top: 2rem;">
       <button class="btn" id="startBtn">시작</button>
@@ -54,10 +55,15 @@
   </div>
 
   <script>
-    let totalSeconds = 25 * 60;
+    const FOCUS_TIME = 25 * 60;
+    const BREAK_TIME = 5 * 60;
+
+    let totalSeconds = FOCUS_TIME;
+    let isBreak = false;
     let interval = null;
 
     const timerEl = document.getElementById('timer');
+    const modeLabel = document.getElementById('modeLabel');
     const startBtn = document.getElementById('startBtn');
     const pauseBtn = document.getElementById('pauseBtn');
     const resetBtn = document.getElementById('resetBtn');
@@ -68,12 +74,31 @@
       return `${m}:${s}`;
     }
 
+    function switchToBreak() {
+      isBreak = true;
+      totalSeconds = BREAK_TIME;
+      modeLabel.textContent = '☕ 휴식 시간';
+      timerEl.textContent = formatTime(totalSeconds);
+    }
+
+    function switchToFocus() {
+      isBreak = false;
+      totalSeconds = FOCUS_TIME;
+      modeLabel.textContent = '🍅 집중 시간';
+      timerEl.textContent = formatTime(totalSeconds);
+    }
+
     startBtn.addEventListener('click', function () {
       if (interval) return;
       interval = setInterval(function () {
         if (totalSeconds <= 0) {
           clearInterval(interval);
           interval = null;
+          if (!isBreak) {
+            switchToBreak();
+          } else {
+            switchToFocus();
+          }
           return;
         }
         totalSeconds--;
@@ -89,8 +114,7 @@
     resetBtn.addEventListener('click', function () {
       clearInterval(interval);
       interval = null;
-      totalSeconds = 25 * 60;
-      timerEl.textContent = '25:00';
+      switchToFocus();
     });
   </script>
 </body>
