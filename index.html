@@ -24,12 +24,61 @@
       color: #2c3e50;
       margin-top: 1rem;
     }
+    #startBtn {
+      margin-top: 2rem;
+      padding: 0.8rem 2.5rem;
+      font-size: 1.5rem;
+      background-color: #c0392b;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    #startBtn:hover {
+      background-color: #a93226;
+    }
   </style>
 </head>
 <body>
   <div style="text-align: center;">
     <h1>포모도로 타이머</h1>
     <div id="timer">25:00</div>
+    <button id="startBtn">시작</button>
   </div>
+
+  <script>
+    let totalSeconds = 25 * 60;
+    let interval = null;
+
+    const timerEl = document.getElementById('timer');
+    const btn = document.getElementById('startBtn');
+
+    function formatTime(secs) {
+      const m = String(Math.floor(secs / 60)).padStart(2, '0');
+      const s = String(secs % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    btn.addEventListener('click', function () {
+      if (interval) {
+        clearInterval(interval);
+        interval = null;
+        btn.textContent = '시작';
+      } else {
+        interval = setInterval(function () {
+          if (totalSeconds <= 0) {
+            clearInterval(interval);
+            interval = null;
+            btn.textContent = '시작';
+            timerEl.textContent = '00:00';
+            return;
+          }
+          totalSeconds--;
+          timerEl.textContent = formatTime(totalSeconds);
+        }, 1000);
+        btn.textContent = '일시정지';
+      }
+    });
+  </script>
 </body>
 </html>
